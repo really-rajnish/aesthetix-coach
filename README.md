@@ -66,13 +66,14 @@ aesthetix-coach/
 
 ## Review-1 Rubric Alignment
 
-| Rubric Area | Scope in Aesthetix Coach | Phase 1 Deliverable |
-| --- | --- | --- |
-| **Module 1 (Multimodal AI)** | Visual artifact critique (layout, hierarchy, contrast, typography) via multimodal LLM API + image worker | `services/module1/`, `services/image_worker/`, shared contracts in `shared/schemas/common.py`, API contract documented in `docs/project_plan.md` |
-| **Module 2 (Custom Transformers)** | Three custom PyTorch Transformers: Encoder, Decoder, and Seq2Seq trained on design-critique data | Subpackage layout under `services/module2/{encoder,decoder,seq2seq,data,training}/`, CPU-safe dev / cloud-GPU training plan |
-| **Module 3 (RAG / Knowledge Base)** | Retrieval-augmented critique grounded in design principles stored in ChromaDB | `services/module3/`, vector-store env placeholders in `.env.example`, RAG API catalogue in `docs/project_plan.md` |
-| **Testing** | Reproducible automated validation from day one | `tests/test_setup.py` verifying imports, strict Pydantic v2 validation, and JSON serialization via `pytest` |
-| **GitHub Progress & Coordination** | Clean repo hygiene, role split, branch conventions, and zero committed secrets | `.gitignore`, `.env.example`, `README.md`, `docs/project_plan.md`, structured feature branch workflow |
+| Rubric Area | Scope in Aesthetix Coach | Status | Phase Deliverable |
+| --- | --- | --- | --- |
+| **Module 1 – Existing AI (Text)** | Text-based visual design critique (`POST /m1/text`, `GET /health`) with provider-agnostic adapter, 1-step JSON repair & trace headers | ✅ Complete (Tested) | `services/module1/{adapter,main}.py`, `shared/config/settings.py`, `docs/module1_technical_note.md`, `data/evaluation/module1_text_examples.json`, `tests/test_module1_text.py` |
+| **Module 1 (Multimodal AI)** | Image/audio/video artifact critique + background image worker | Planned | `services/image_worker/`, multimodal endpoints in later phases |
+| **Module 2 (Custom Transformers)** | Three custom PyTorch Transformers: Encoder, Decoder, and Seq2Seq trained on design-critique data | Planned | Subpackage layout under `services/module2/{encoder,decoder,seq2seq,data,training}/`, CPU-safe dev / cloud-GPU training plan |
+| **Module 3 (RAG / Knowledge Base)** | Retrieval-augmented critique grounded in design principles stored in ChromaDB | Planned | `services/module3/`, vector-store env placeholders in `.env.example`, RAG API catalogue in `docs/project_plan.md` |
+| **Testing** | Reproducible automated validation from day one | ✅ Active | `tests/test_setup.py` + `tests/test_module1_text.py` verified via `pytest` |
+| **GitHub Progress & Coordination** | Clean repo hygiene, role split, branch conventions, and zero committed secrets | ✅ Active | `.gitignore`, `.env.example`, `README.md`, `docs/project_plan.md`, feature branch workflow |
 
 > **Note:** Phase 1 deliberately keeps dependencies lightweight (no PyTorch, ChromaDB, or Docker containers yet) to stay within local 8 GB RAM / CPU-only hardware constraints.
 
