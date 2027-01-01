@@ -1,0 +1,85 @@
+{
+  "service": "module1",
+  "endpoint": "POST /m1/text",
+  "provider": "mock",
+  "examples": [
+    {
+      "id": 1,
+      "topic": "Visual Hierarchy",
+      "input": {
+        "question": "How can I strengthen visual hierarchy on a crowded event poster?",
+        "context": "University hackathon poster viewed primarily on Instagram mobile feeds."
+      },
+      "http_status": 200,
+      "latency_ms": 49.23,
+      "request_id": "req_76ae80e72197",
+      "process_time_ms_header": 5.73,
+      "output": {
+        "explanation": "Visual hierarchy guides the viewer's eye in order of importance using scale, weight, contrast, and placement. Without a clear primary focal point, headlines, body copy, and calls to action compete for attention equally. Tailoring this to your context (University hackathon poster viewed primarily on Instagram mobile feeds), keep the core task flow clear and maintain consistent legibility at the primary viewing size.",
+        "example": "Set the primary headline to 40px Bold with tight tracking (-0.02em), the supporting subheading to 20px Medium at 80% opacity, and body copy to 16px Regular, leaving at least 24px of clear space above your primary CTA button."
+      }
+    },
+    {
+      "id": 2,
+      "topic": "WCAG Colour Contrast",
+      "input": {
+        "question": "My muted gray body text on white looks sleek but hard to read. What WCAG contrast rule should I apply?",
+        "context": "SaaS pricing page targeting business decision-makers."
+      },
+      "http_status": 200,
+      "latency_ms": 9.75,
+      "request_id": "req_3400dc7a3f3b",
+      "process_time_ms_header": 2.2,
+      "output": {
+        "explanation": "Strong luminance contrast ensures text and UI controls remain readable across screens and lighting conditions. WCAG 2.1 AA requires at least a 4.5:1 ratio for normal text and 3:1 for large text (18pt/24px or 14pt/18.66px bold) and interactive graphics. Tailoring this to your context (SaaS pricing page targeting business decision-makers), keep the core task flow clear and maintain consistent legibility at the primary viewing size.",
+        "example": "Replace light-gray body text (#9CA3AF) on a white background (#FFFFFF, ~2.5:1) with slate charcoal (#334155 on #FFFFFF, ~10.4:1), and verify accent buttons with white labels use a deeper shade such as #1D4ED8 (~6.7:1)."
+      }
+    },
+    {
+      "id": 3,
+      "topic": "Typography Pairing",
+      "input": {
+        "question": "What typography pairing strategy works best for a modern editorial portfolio?"
+      },
+      "http_status": 200,
+      "latency_ms": 9.03,
+      "request_id": "req_e148a2244fb3",
+      "process_time_ms_header": 1.35,
+      "output": {
+        "explanation": "Effective typography pairing creates distinction while preserving harmony\u2014typically limiting a design to two complementary typefaces with deliberate differences in x-height, weight, or classification, plus comfortable line length (50\u201375 characters).",
+        "example": "Pair a geometric sans-serif display heading (e.g., Space Grotesk SemiBold, 1.15 line-height) with a clean humanist body font (e.g., Inter Regular, 16px, 1.55 line-height) and avoid mixing two similar sans-serifs at near-identical sizes."
+      }
+    },
+    {
+      "id": 4,
+      "topic": "Whitespace & Spacing",
+      "input": {
+        "question": "My dashboard cards feel cramped and noisy. How should I fix spacing and whitespace?",
+        "context": "Analytics web app displaying 6 KPI widgets on a 1440px laptop screen."
+      },
+      "http_status": 200,
+      "latency_ms": 9.87,
+      "request_id": "req_c793a7d9b74a",
+      "process_time_ms_header": 2.28,
+      "output": {
+        "explanation": "Consistent spacing and generous whitespace group related elements (Law of Proximity) and reduce cognitive load. Ad-hoc pixel gaps make interfaces feel crowded and uneven, weakening scannability across sections. Tailoring this to your context (Analytics web app displaying 6 KPI widgets on a 1440px laptop screen), keep the core task flow clear and maintain consistent legibility at the primary viewing size.",
+        "example": "Adopt an 8px spacing scale: use 8px between a label and its input, 16px between related form fields, 24px inside card padding, and 48\u201364px between major page sections."
+      }
+    },
+    {
+      "id": 5,
+      "topic": "Grid Alignment",
+      "input": {
+        "question": "How do I fix misaligned headings, images, and buttons using a column grid?"
+      },
+      "http_status": 200,
+      "latency_ms": 9.07,
+      "request_id": "req_3d1da176fa87",
+      "process_time_ms_header": 1.44,
+      "output": {
+        "explanation": "Grid alignment establishes invisible structural edges that make layouts feel intentional, orderly, and effortless to scan. Mixing centered headers with left-aligned body blocks without a shared column rail breaks visual continuity.",
+        "example": "Place content on a 12-column desktop grid (max-width 1200px, 24px gutters, 32px side margins) and snap headings, card edges, and CTA buttons cleanly to shared left column lines."
+      }
+    }
+  ]
+}
