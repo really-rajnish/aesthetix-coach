@@ -1,0 +1,55 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Large model weights & checkpoints
+*.pt
+*.pth
+*.bin
+*.gguf
+*.safetensors
+*.ckpt
+*.onnx
+
+# Raw datasets (preserve directory placeholder)
+data/raw/*
+!data/raw/.gitkeep
+
+# Runtime uploads & vector database storage
+uploads/
+chroma_db/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
