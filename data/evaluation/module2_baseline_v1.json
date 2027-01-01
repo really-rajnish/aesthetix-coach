@@ -1,0 +1,329 @@
+{
+  "device": "cpu",
+  "seed": 42,
+  "hyperparameters": {
+    "num_layers": 2,
+    "num_heads": 4,
+    "d_model": 128,
+    "d_ff": 256,
+    "max_len": 128,
+    "target_max_len": 48,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "max_epochs": 15,
+    "early_stopping_patience": 3,
+    "dropout": 0.1
+  },
+  "dataset": {
+    "total_rows": 840,
+    "train_rows": 588,
+    "val_rows": 126,
+    "test_rows": 126,
+    "train_groups": 98,
+    "val_groups": 21,
+    "test_groups": 21,
+    "vocab_size": 1283
+  },
+  "encoder": {
+    "checkpoint": "models/encoder_classifier.pt",
+    "parameters": 430343,
+    "best_epoch": 2,
+    "best_val_loss": 1.8421,
+    "train_time_seconds": 128.51,
+    "test_accuracy": 0.2302,
+    "test_macro_f1": 0.1925,
+    "classes": [
+      "typography",
+      "colour_contrast",
+      "alignment",
+      "composition",
+      "spacing",
+      "visual_hierarchy",
+      "accessibility"
+    ],
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        6,
+        6,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        12,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.0057,
+        "val_loss": 1.925,
+        "val_accuracy": 0.1508
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.8864,
+        "val_loss": 1.8421,
+        "val_accuracy": 0.1746
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.4266,
+        "val_loss": 1.8446,
+        "val_accuracy": 0.2302
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.6389,
+        "val_loss": 2.1919,
+        "val_accuracy": 0.3651
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1589,
+        "val_loss": 2.8246,
+        "val_accuracy": 0.3492
+      }
+    ]
+  },
+  "decoder": {
+    "checkpoint": "models/decoder_generator.pt",
+    "parameters": 594947,
+    "best_epoch": 3,
+    "best_val_loss": 6.2276,
+    "best_val_perplexity": 506.52,
+    "train_time_seconds": 112.84,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 6.7041,
+        "val_loss": 6.4689,
+        "val_perplexity": 644.77
+      },
+      {
+        "epoch": 2,
+        "train_loss": 5.808,
+        "val_loss": 6.3179,
+        "val_perplexity": 554.41
+      },
+      {
+        "epoch": 3,
+        "train_loss": 5.3529,
+        "val_loss": 6.2276,
+        "val_perplexity": 506.52
+      },
+      {
+        "epoch": 4,
+        "train_loss": 4.9506,
+        "val_loss": 6.2381,
+        "val_perplexity": 511.89
+      },
+      {
+        "epoch": 5,
+        "train_loss": 4.5529,
+        "val_loss": 6.2442,
+        "val_perplexity": 515.01
+      },
+      {
+        "epoch": 6,
+        "train_loss": 4.1485,
+        "val_loss": 6.2867,
+        "val_perplexity": 537.36
+      }
+    ],
+    "sampling_comparison": [
+      {
+        "issue_label": "alignment",
+        "input_text": "Mixed right-aligned badges and left-aligned titles scatter across dense rows on a SaaS analytics dashboard.",
+        "reference_suggestion": "Place all status badges in a dedicated rightmost fixed column so titles and tags form crisp parallel lanes.",
+        "outputs": {
+          "greedy": "add to the to the to the to the to the.",
+          "temp_0.2": "add to the to the to the ( with and so and.",
+          "temp_0.7": "add text mobile farther fixed en-dashes media with every text so and center.",
+          "temp_1.0": "add text mobile farther fixed en-dashes media with 1200px text inner and center modal styling one or wcag. users background role flexbox logically with h3 tinted for 15 aria-label",
+          "top_k_5": "add the top the top and text ( so and so and.",
+          "top_k_20": "add text",
+          "top_k_50": "add text",
+          "top_p_0.8": "add text",
+          "top_p_0.9": "add text",
+          "top_p_0.95": "add text mobile farther fixed en-dashes media with every text so and center."
+        }
+      },
+      {
+        "issue_label": "visual_hierarchy",
+        "input_text": "Multi-series charts paint every line in thick bright red simultaneously on a university hackathon poster.",
+        "reference_suggestion": "Highlight only the focus trend line in vibrant accent color and mute baseline series to cool gray.",
+        "outputs": {
+          "greedy": "add to the to the to the to the to the.",
+          "temp_0.2": "add to the to the to the ( and text and and.",
+          "temp_0.7": "add text mobile",
+          "temp_1.0": "add text mobile farther fixed en-dashes media with 1200px text inner and center modal styling one or wcag. users background role flexbox logically with h3 tinted for 15 aria-label",
+          "top_k_5": "add the top the top and text ( so and so and.",
+          "top_k_20": "add text",
+          "top_k_50": "add text",
+          "top_p_0.8": "add text",
+          "top_p_0.9": "add text",
+          "top_p_0.95": "add text mobile"
+        }
+      },
+      {
+        "issue_label": "composition",
+        "input_text": "Tiny floating icons drift randomly across large empty margins on a SaaS analytics dashboard.",
+        "reference_suggestion": "Remove decorative filler stickers and let intentional negative space frame the primary content cleanly.",
+        "outputs": {
+          "greedy": "add to the to the to the to the to the to the.",
+          "temp_0.2": "add to the to the to the ( and text and and to the.",
+          "temp_0.7": "add text mobile farther fixed en-dashes media with every text so and center so styling.",
+          "temp_1.0": "add text mobile farther fixed en-dashes media with 1200px tabbing inner and center modal styling one or wcag. users background role flexbox logically with h3 tinted for 15 aria-label",
+          "top_k_5": "add the top the top and text ( so and so and and so and.",
+          "top_k_20": "add text",
+          "top_k_50": "add text",
+          "top_p_0.8": "add text",
+          "top_p_0.9": "add text",
+          "top_p_0.95": "add text mobile farther fixed en-dashes media with every text so and center so styling."
+        }
+      }
+    ]
+  },
+  "seq2seq": {
+    "checkpoint": "models/seq2seq_summarizer.pt",
+    "parameters": 992771,
+    "best_epoch": 4,
+    "best_val_loss": 5.7684,
+    "train_time_seconds": 146.66,
+    "test_rouge_l": {
+      "precision": 0.1934,
+      "recall": 0.156,
+      "f1": 0.1713
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 6.4222,
+        "val_loss": 6.056
+      },
+      {
+        "epoch": 2,
+        "train_loss": 5.3591,
+        "val_loss": 5.8532
+      },
+      {
+        "epoch": 3,
+        "train_loss": 4.7386,
+        "val_loss": 5.7912
+      },
+      {
+        "epoch": 4,
+        "train_loss": 4.1511,
+        "val_loss": 5.7684
+      },
+      {
+        "epoch": 5,
+        "train_loss": 3.5699,
+        "val_loss": 5.8035
+      },
+      {
+        "epoch": 6,
+        "train_loss": 3.0245,
+        "val_loss": 5.8805
+      },
+      {
+        "epoch": 7,
+        "train_loss": 2.5444,
+        "val_loss": 5.949
+      }
+    ],
+    "sample_summaries": [
+      {
+        "issue_label": "alignment",
+        "input_critique": "Mixed right-aligned badges and left-aligned titles scatter across dense rows on a SaaS analytics dashboard. Place all status badges in a dedicated rightmost fixed column so titles and tags form crisp parallel lanes.",
+        "reference_summary": "Create a dedicated fixed column for status badges across list rows.",
+        "predicted_summary": "add descriptive and to the to the.",
+        "rouge_l_f1": 0.1
+      },
+      {
+        "issue_label": "visual_hierarchy",
+        "input_critique": "Multi-series charts paint every line in thick bright red simultaneously on a university hackathon poster. Highlight only the focus trend line in vibrant accent color and mute baseline series to cool gray.",
+        "reference_summary": "Highlight one focal chart series while muting baseline lines to gray.",
+        "predicted_summary": "add descriptive to the to the top text to.",
+        "rouge_l_f1": 0.1818
+      },
+      {
+        "issue_label": "composition",
+        "input_critique": "Tiny floating icons drift randomly across large empty margins on a SaaS analytics dashboard. Remove decorative filler stickers and let intentional negative space frame the primary content cleanly.",
+        "reference_summary": "Remove scattered filler icons and rely on intentional negative space.",
+        "predicted_summary": "add descriptive and and to the 4.",
+        "rouge_l_f1": 0.2105
+      },
+      {
+        "issue_label": "colour_contrast",
+        "input_critique": "Active tab indicator uses a razor-thin pale blue underline on a university hackathon poster. Thicken the active indicator to 3px in a saturated primary blue (#2563eb) paired with bolder label ink.",
+        "reference_summary": "Thicken and darken the active tab bar for instant recognition.",
+        "predicted_summary": "add descriptive to the text to the",
+        "rouge_l_f1": 0.1111
+      },
+      {
+        "issue_label": "typography",
+        "input_critique": "Line spacing is cramped and descenders touch uppercase letters below on a conference keynote slide deck. Increase paragraph line-height to 1.5x the font size and set tighter 1.15x leading only on multi-line display headings.",
+        "reference_summary": "Open up body line height to 1.5x so lines breathe without colliding.",
+        "predicted_summary": "add descriptive and and and and and and body.",
+        "rouge_l_f1": 0.16
+      }
+    ]
+  }
+}
