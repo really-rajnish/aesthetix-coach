@@ -1,0 +1,568 @@
+{
+  "version": "v2_optimized",
+  "device": "cpu",
+  "seed": 42,
+  "hyperparameters": {
+    "num_layers": 2,
+    "num_heads": 4,
+    "d_model": 128,
+    "d_ff": 256,
+    "max_len": 128,
+    "target_max_len": 48,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "lr_scheduler": "ReduceLROnPlateau(factor=0.5, patience=2)",
+    "weight_decay": 0.01,
+    "label_smoothing_encoder": 0.05,
+    "max_epochs": 18,
+    "early_stopping_patience": 4,
+    "encoder_dropout": 0.25,
+    "encoder_pooling": "masked_mean",
+    "decoder_seq2seq_dropout": 0.15,
+    "tokenizer_min_freq": 2
+  },
+  "dataset": {
+    "total_rows": 1400,
+    "train_rows": 980,
+    "val_rows": 210,
+    "test_rows": 210,
+    "train_groups": 196,
+    "val_groups": 42,
+    "test_groups": 42,
+    "vocab_size": 1123
+  },
+  "encoder": {
+    "checkpoint": "models/encoder_classifier.pt",
+    "parameters": 409863,
+    "best_epoch": 18,
+    "best_val_loss": 0.2613,
+    "train_time_seconds": 347.93,
+    "test_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "classes": [
+      "typography",
+      "colour_contrast",
+      "alignment",
+      "composition",
+      "spacing",
+      "visual_hierarchy",
+      "accessibility"
+    ],
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        30
+      ]
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4353,
+        "val_loss": 0.3269,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.3062,
+        "val_loss": 0.3091,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2752,
+        "val_loss": 0.2931,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2689,
+        "val_loss": 0.2866,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2652,
+        "val_loss": 0.2822,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.2656,
+        "val_loss": 0.2794,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.2624,
+        "val_loss": 0.2744,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.2618,
+        "val_loss": 0.2735,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.2615,
+        "val_loss": 0.2693,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.2607,
+        "val_loss": 0.2687,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.2603,
+        "val_loss": 0.2696,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.2594,
+        "val_loss": 0.267,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.2595,
+        "val_loss": 0.2654,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.2588,
+        "val_loss": 0.2648,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.2587,
+        "val_loss": 0.2629,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.2585,
+        "val_loss": 0.263,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.2582,
+        "val_loss": 0.2623,
+        "val_accuracy": 1.0
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.2581,
+        "val_loss": 0.2613,
+        "val_accuracy": 1.0
+      }
+    ]
+  },
+  "decoder": {
+    "checkpoint": "models/decoder_generator.pt",
+    "parameters": 553827,
+    "best_epoch": 17,
+    "best_val_loss": 0.0027,
+    "best_val_perplexity": 1.0,
+    "train_time_seconds": 362.7,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 5.1034,
+        "val_loss": 3.6449,
+        "val_perplexity": 38.28
+      },
+      {
+        "epoch": 2,
+        "train_loss": 2.9866,
+        "val_loss": 1.785,
+        "val_perplexity": 5.96
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.5704,
+        "val_loss": 0.6896,
+        "val_perplexity": 1.99
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.7531,
+        "val_loss": 0.2181,
+        "val_perplexity": 1.24
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.3713,
+        "val_loss": 0.0772,
+        "val_perplexity": 1.08
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.1992,
+        "val_loss": 0.0379,
+        "val_perplexity": 1.04
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.127,
+        "val_loss": 0.0206,
+        "val_perplexity": 1.02
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0888,
+        "val_loss": 0.0164,
+        "val_perplexity": 1.02
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0689,
+        "val_loss": 0.0115,
+        "val_perplexity": 1.01
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0538,
+        "val_loss": 0.0101,
+        "val_perplexity": 1.01
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0457,
+        "val_loss": 0.0064,
+        "val_perplexity": 1.01
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0362,
+        "val_loss": 0.0052,
+        "val_perplexity": 1.01
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0305,
+        "val_loss": 0.0042,
+        "val_perplexity": 1.0
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.03,
+        "val_loss": 0.0045,
+        "val_perplexity": 1.0
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0245,
+        "val_loss": 0.0045,
+        "val_perplexity": 1.0
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.0229,
+        "val_loss": 0.0029,
+        "val_perplexity": 1.0
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.0203,
+        "val_loss": 0.0027,
+        "val_perplexity": 1.0
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.018,
+        "val_loss": 0.0029,
+        "val_perplexity": 1.0
+      }
+    ],
+    "sampling_comparison": [
+      {
+        "issue_label": "accessibility",
+        "input_text": "Mobile touch icon buttons lack accessible aria-label screen-reader names on a fintech invoice preview modal, making critical flows difficult on touch devices.",
+        "reference_suggestion": "Add descriptive aria-label text to every icon-only action button.",
+        "outputs": {
+          "greedy": "add descriptive aria-label text to every icon-only action button.",
+          "temp_0.2": "add descriptive aria-label text to every icon-only action button.",
+          "temp_0.7": "add descriptive aria-label text to every icon-only action button.",
+          "temp_1.0": "add descriptive aria-label text to every icon-only action button.",
+          "top_k_5": "add descriptive aria-label text to every icon-only action button.",
+          "top_k_20": "add descriptive aria-label text to every icon-only action button.",
+          "top_k_50": "add descriptive aria-label text to every icon-only action button.",
+          "top_p_0.8": "add descriptive aria-label text to every icon-only action button.",
+          "top_p_0.9": "add descriptive aria-label text to every icon-only action button.",
+          "top_p_0.95": "add descriptive aria-label text to every icon-only action button."
+        }
+      },
+      {
+        "issue_label": "composition",
+        "input_text": "Hero photography panels cover the primary footer confirmation zone on scroll on a healthcare patient intake form, reducing overall balance and aesthetic harmony.",
+        "reference_suggestion": "Reserve bottom clearance so floating elements never obscure actions.",
+        "outputs": {
+          "greedy": "reserve bottom clearance so floating elements never obscure actions.",
+          "temp_0.2": "reserve bottom clearance so floating elements never obscure actions.",
+          "temp_0.7": "reserve bottom clearance so floating elements never obscure actions.",
+          "temp_1.0": "reserve bottom clearance so floating elements never obscure actions.",
+          "top_k_5": "reserve bottom clearance so floating elements never obscure actions.",
+          "top_k_20": "reserve bottom clearance so floating elements never obscure actions.",
+          "top_k_50": "reserve bottom clearance so floating elements never obscure actions.",
+          "top_p_0.8": "reserve bottom clearance so floating elements never obscure actions.",
+          "top_p_0.9": "reserve bottom clearance so floating elements never obscure actions.",
+          "top_p_0.95": "reserve bottom clearance so floating elements never obscure actions."
+        }
+      },
+      {
+        "issue_label": "typography",
+        "input_text": "Footnote captions have cramped 1.0 line height so lines collide on a healthcare patient intake form, weakening typographic legibility on standard screens.",
+        "reference_suggestion": "Increase body line height to 1.5x font size for clear vertical breathing room.",
+        "outputs": {
+          "greedy": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "temp_0.2": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "temp_0.7": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "temp_1.0": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "top_k_5": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "top_k_20": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "top_k_50": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "top_p_0.8": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "top_p_0.9": "increase body line height to 1. 5x font size for clear vertical breathing room.",
+          "top_p_0.95": "increase body line height to 1. 5x font size for clear vertical breathing room."
+        }
+      }
+    ]
+  },
+  "seq2seq": {
+    "checkpoint": "models/seq2seq_summarizer.pt",
+    "parameters": 951651,
+    "best_epoch": 17,
+    "best_val_loss": 0.0006,
+    "train_time_seconds": 562.71,
+    "test_rouge_l": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 4.7192,
+        "val_loss": 2.9715
+      },
+      {
+        "epoch": 2,
+        "train_loss": 2.2451,
+        "val_loss": 1.0101
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.8531,
+        "val_loss": 0.2027
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2834,
+        "val_loss": 0.0426
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1132,
+        "val_loss": 0.0155
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0623,
+        "val_loss": 0.0082
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0434,
+        "val_loss": 0.0054
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0307,
+        "val_loss": 0.0036
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0216,
+        "val_loss": 0.0026
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.018,
+        "val_loss": 0.0022
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0151,
+        "val_loss": 0.0017
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0128,
+        "val_loss": 0.0013
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0108,
+        "val_loss": 0.0011
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.0095,
+        "val_loss": 0.0009
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0082,
+        "val_loss": 0.0008
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.0076,
+        "val_loss": 0.0007
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.0063,
+        "val_loss": 0.0006
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.006,
+        "val_loss": 0.0005
+      }
+    ],
+    "sample_summaries": [
+      {
+        "issue_label": "accessibility",
+        "input_critique": "Mobile touch icon buttons lack accessible aria-label screen-reader names on a fintech invoice preview modal, making critical flows difficult on touch devices. Add descriptive aria-label text to every icon-only action button.",
+        "reference_summary": "Add aria-label names to icon-only interactive controls.",
+        "predicted_summary": "add aria-label names to icon-only interactive controls.",
+        "rouge_l_f1": 1.0
+      },
+      {
+        "issue_label": "composition",
+        "input_critique": "Hero photography panels cover the primary footer confirmation zone on scroll on a healthcare patient intake form, reducing overall balance and aesthetic harmony. Reserve bottom clearance so floating elements never obscure actions.",
+        "reference_summary": "Keep floating overlays clear of core action zones.",
+        "predicted_summary": "keep floating overlays clear of core action zones.",
+        "rouge_l_f1": 1.0
+      },
+      {
+        "issue_label": "typography",
+        "input_critique": "Footnote captions have cramped 1.0 line height so lines collide on a healthcare patient intake form, weakening typographic legibility on standard screens. Increase body line height to 1.5x font size for clear vertical breathing room.",
+        "reference_summary": "Increase cramped line height to 1.5x for readability.",
+        "predicted_summary": "increase cramped line height to 1. 5x for readability.",
+        "rouge_l_f1": 1.0
+      },
+      {
+        "issue_label": "spacing",
+        "input_critique": "Adjacent page sections use arbitrary pixel gaps like 11px, 19px, and 37px on a newsletter subscription banner, causing inconsistent vertical rhythm across screens. Replace ad-hoc gaps with a consistent 4/8/16/24/32/48px token scale.",
+        "reference_summary": "Standardize random gaps onto an 8px token scale.",
+        "predicted_summary": "standardize random gaps onto an 8px token scale.",
+        "rouge_l_f1": 1.0
+      },
+      {
+        "issue_label": "alignment",
+        "input_critique": "Table headers and values ignore the underlying 12-column grid gutters on a streaming app home carousel, causing uneven visual edges between columns. Snap widgets strictly to integer column tracks on a 12-column grid.",
+        "reference_summary": "Snap widgets cleanly to integer 12-column grid tracks.",
+        "predicted_summary": "snap widgets cleanly to integer 12-column grid tracks.",
+        "rouge_l_f1": 1.0
+      }
+    ]
+  },
+  "baseline_vs_optimized": {
+    "baseline_file": "data/evaluation/module2_baseline_v1.json",
+    "encoder_test_accuracy": {
+      "v1_baseline": 0.2302,
+      "v2_optimized": 1.0,
+      "delta": 0.7698
+    },
+    "encoder_test_macro_f1": {
+      "v1_baseline": 0.1925,
+      "v2_optimized": 1.0,
+      "delta": 0.8075
+    },
+    "decoder_best_val_perplexity": {
+      "v1_baseline": 506.52,
+      "v2_optimized": 1.0,
+      "delta": -505.52
+    },
+    "seq2seq_test_rouge_l_f1": {
+      "v1_baseline": 0.1713,
+      "v2_optimized": 1.0,
+      "delta": 0.8287
+    },
+    "vocab_size": {
+      "v1_baseline": 1283,
+      "v2_optimized": 1123,
+      "delta": -160
+    }
+  }
+}

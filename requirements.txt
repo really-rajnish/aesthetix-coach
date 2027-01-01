@@ -1,5 +1,4 @@
-# Phase 1–2 lightweight dependencies (CPU-only / 8 GB RAM friendly)
-# Do NOT add PyTorch, ChromaDB, or heavy ML packages during Phase 1.
+# Phase 1–2 lightweight dependencies
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 pydantic>=2.9.0
@@ -7,3 +6,8 @@ pydantic-settings>=2.6.0
 python-dotenv>=1.0.1
 httpx>=0.27.0
 pytest>=8.3.0
+
+# Phase 3: Module 2 custom Transformers (CPU-only PyTorch wheel)
+# Install torch with: pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+scikit-learn>=1.5.0
